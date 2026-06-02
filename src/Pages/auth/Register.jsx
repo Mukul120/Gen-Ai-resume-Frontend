@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { useAuth } from '../../hooks/authHook'
 import PasswordToggleButton from '../../Components/PasswordToggleButton'
 
 const Register = () => {
+    const navigate = useNavigate()
     const { handleRegister, loading, error } = useAuth()
     const [showPassword, setShowPassword] = useState(false)
 
@@ -27,6 +28,7 @@ const Register = () => {
 
         try {
             await handleRegister(formData)
+            navigate("/home")
         } catch {
             // Error is already stored in auth context and shown below the fields.
         }
