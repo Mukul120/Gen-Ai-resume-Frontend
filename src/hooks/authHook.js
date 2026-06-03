@@ -1,14 +1,15 @@
 import { useContext } from "react";
 import { AuthContext } from "../Contex/authContextValue";
-import { login, register, logout } from "../Api/auth/authApi";
+import { login, register, logout, GetUser } from "../Api/auth/authApi";
+import { useEffect } from "react";
 
 
 export const useAuth = () => {
 
-
     const context = useContext(AuthContext);
     const { user, loading, setLoading, setUser, error, setError } = context
 
+   
 
     const handleRegister = async ({ username, email, password }) => {
         try {
