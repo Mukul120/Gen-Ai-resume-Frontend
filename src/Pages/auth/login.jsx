@@ -1,17 +1,21 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useAuth } from '../../hooks/authHook'
 import PasswordToggleButton from '../../Components/PasswordToggleButton'
 
 const Login = () => {
     const navigate = useNavigate()
-    const { handleLogin, loading, error } = useAuth()
+    const { handleLogin, loading, error, clearError } = useAuth()
     const [showPassword, setShowPassword] = useState(false)
 
     const [formData, setFormData] = useState({
         email: '',
         password: '',
     })
+
+    useEffect(() => {
+        clearError()
+    }, [clearError])
 
     const handleChange = (e) => {
         const { name, value } = e.target
