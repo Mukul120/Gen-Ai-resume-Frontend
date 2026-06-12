@@ -1,14 +1,14 @@
-import { useContext } from "react";
+import { useCallback, useContext } from "react";
 import { AuthContext } from "../Contex/authContextValue";
 import { login, register, logout } from "../Api/auth/authApi";
 
 
 export const useAuth = () => {
 
-
     const context = useContext(AuthContext);
     const { user, loading, setLoading, setUser, error, setError } = context
 
+   
 
     const handleRegister = async ({ username, email, password }) => {
         try {
@@ -59,5 +59,7 @@ export const useAuth = () => {
     }
 
 
-    return { handleLogout, handleRegister, handleLogin, user, loading, error }
+    const clearError = useCallback(() => setError(null), [setError])
+
+    return { handleLogout, handleRegister, handleLogin, user, loading, error, clearError }
 }

@@ -35,3 +35,13 @@ export const logout = async () => {
         throw error.response?.data || error
     }
 }
+
+export const GetUser = async () => {
+    try {
+        const response = await api.get("/api/auth/getme");
+        return response.data;
+    } catch (error) {
+        throw error.response.data || error
+
+    }
+}

@@ -9,6 +9,8 @@ const Protected = ({ children }) => {
         return <h2>Loading...</h2>;
     }
 
+    // console.log("userdata",user)
+
     if (!user) {
         return <Navigate to="/login" replace />;
     }
