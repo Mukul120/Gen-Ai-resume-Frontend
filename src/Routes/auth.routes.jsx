@@ -1,7 +1,11 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, Navigate } from "react-router";
 import Login from "../Pages/auth/login";
 import Register from "../Pages/auth/Register";
 import Protected from "../Pages/Protected";
+import Layout from "../Pages/interview/Layout";
+import Dashboard from "../Pages/interview/Dashboard";
+import CreateReport from "../Pages/interview/CreateReport";
+import ReportDetail from "../Pages/interview/ReportDetail";
 
 export const router = createBrowserRouter([
     {
@@ -13,7 +17,33 @@ export const router = createBrowserRouter([
         element: <Register />
     },
     {
+        path: "/",
+        element: <Navigate to="/dashboard" replace />
+    },
+    {
+        path: "/",
+        element: (
+            <Protected>
+                <Layout />
+            </Protected>
+        ),
+        children: [
+            {
+                path: "dashboard",
+                element: <Dashboard />
+            },
+            {
+                path: "create-report",
+                element: <CreateReport />
+            },
+            {
+                path: "report/:id",
+                element: <ReportDetail />
+            }
+        ]
+    },
+    {
         path: "/home",
-        element: <Protected><h1>home page</h1></Protected>
+        element: <Navigate to="/dashboard" replace />
     }
 ])
